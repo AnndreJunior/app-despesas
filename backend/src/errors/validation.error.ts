@@ -18,6 +18,6 @@ export class ValidationError extends AppError {
       {},
     );
 
-    super(400, "validation", message, details);
+    super(400, "validation", message, errors);
   }
 }
