@@ -15,6 +15,7 @@ const envSchema = z
           .map((item) => item.trim())
           .filter(Boolean),
       ),
+    DATABASE_URL: z.url(),
   })
   .superRefine((data, ctx) => {
     const originsCount = data.ALLOWED_ORIGINS?.length ?? 0;

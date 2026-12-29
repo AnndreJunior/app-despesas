@@ -7,7 +7,10 @@
     "dev": "tsx watch src/server.ts",
     "start": "node --enable-source-maps dist/server.js",
     "build": "npm run typecheck && tsc",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "migration:generate": "drizzle-kit generate",
+    "migration:run": "drizzle-kit migrate",
+    "drizzle:studio": "drizzle-kit studio"
   },
   "imports": {
     "#/*": "./dist/*.js"
@@ -16,15 +19,20 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true
   },
   "dependencies": {
     "cors": "^2.8.6",
+    "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
+    "pg": "^8.23.1",
     "zod": "^4.6.7"
   }
 }
